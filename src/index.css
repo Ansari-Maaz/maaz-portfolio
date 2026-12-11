@@ -68,3 +68,95 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+
+/* The card button sits above both faces; only real links sit above the button. */
+.project-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  perspective: 1100px;
+}
+
+.project-face {
+  grid-area: 1 / 1;
+  min-width: 0;
+  backface-visibility: hidden;
+  transition: transform 380ms cubic-bezier(0.2, 0.75, 0.25, 1), opacity 220ms ease;
+}
+
+.project-front {
+  transform: rotateY(0);
+}
+
+.project-back {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at top, #16274a, #0a1121 72%);
+  border-color: #2f4e80;
+  opacity: 0;
+  transform: rotateY(-180deg);
+  pointer-events: none;
+}
+
+.project-card[data-revealed="true"] .project-front {
+  opacity: 0;
+  transform: rotateY(180deg);
+}
+
+.project-card[data-revealed="true"] .project-back {
+  opacity: 1;
+  transform: rotateY(0);
+}
+
+.project-trigger,
+.project-trigger:hover {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 1.5rem;
+}
+
+.project-trigger:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 4px;
+}
+
+.project-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid #40649b;
+  border-radius: 0.75rem;
+  background: #101f39;
+  color: #dbeafe;
+  font-size: 0.875rem;
+}
+
+.project-card[data-revealed="true"] a.project-link { pointer-events: auto; }
+a.project-link:hover, a.project-link:focus-visible {
+  background: #1d3b67;
+  color: white;
+  outline-color: #93c5fd;
+}
+.project-link-unavailable {
+  color: #a3aec0;
+  border-color: #344359;
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card .project-face {
+    transform: none !important;
+    transition: none;
+  }
+}

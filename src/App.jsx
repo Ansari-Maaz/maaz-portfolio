@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   Github,
@@ -8,6 +8,8 @@ import {
   Server,
   Terminal,
   FileText,
+  ExternalLink,
+  Link2,
   BrainCircuit,
   GraduationCap,
   University,
@@ -15,10 +17,18 @@ import {
   Zap,
   MapPin,
   Sparkles,
-  Cpu
+  Cpu,
+  Workflow,
+  ListChecks,
+  BarChart3
 } from 'lucide-react'
 
-import { SiPython, SiJavascript, SiMysql, SiGit, SiGithub, SiX } from 'react-icons/si'
+import { SiPython, SiJavascript, SiMysql, SiGit, SiGithub, SiX, SiTypescript, SiReact, SiTailwindcss, SiSupabase, SiPostgresql, SiExpress, SiNodedotjs, SiDjango, SiNumpy, SiPandas, SiDocker, SiVercel, SiRender } from 'react-icons/si'
+
+// Employer brand marks from the official sites linked by their LinkedIn pages.
+import mfapisLogo from './assets/employers/mfapis.svg'
+import aptechLogo from './assets/employers/aptech-wordmark.png'
+import filamentLogo from './assets/employers/filament-ai.svg'
 
 const ease = [0.16, 1, 0.3, 1]
 
@@ -254,7 +264,7 @@ const ActOrigin = () => {
           transition={{ delay: 3, duration: 2 }}
           className="mt-4 sm:mt-6 text-[10px] sm:text-sm md:text-lg tracking-[0.2em] sm:tracking-[0.35em] md:tracking-[0.5em] text-blue-400 uppercase"
         >
-          Innovating at the Intersection of AI and Data
+          Data Engineering Intern at MFAPI
         </motion.p>
 
         <motion.div
@@ -280,7 +290,7 @@ const ActOrigin = () => {
             <a href="https://www.linkedin.com/in/maazansari1710/" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-blue-500 transition-colors">
               <Linkedin />
             </a>
-            <a href="mailto:ansarimaaz1710@gmail.com" className="text-gray-500 hover:text-blue-500 transition-colors">
+            <a href="mailto:maazansari1710@gmail.com" className="text-gray-500 hover:text-blue-500 transition-colors">
               <Mail />
             </a>
           </div>
@@ -305,11 +315,11 @@ const ActGrowth = () => {
 
   const edu = [
     {
-      period: 'Expected 2026',
-      degree: 'B.E in Information Technology',
+      period: 'Completed 2026',
+      degree: 'B.E. in Information Technology',
       institution: 'Shree L.R. Tiwari College of Engineering',
       sub: 'University of Mumbai',
-      tag: 'CGPA:7.5',
+      tag: 'CGPA: 8.00 / 10',
       desc: '' ,
       icon: <University className="text-gray-400 transition-colors duration-300 group-hover:text-blue-500" />
     },
@@ -353,7 +363,7 @@ const ActGrowth = () => {
                   {e.period}
                 </span>
 
-                <h3 className="text-base sm:text-2xl font-bold text-white whitespace-nowrap transition-colors duration-300 group-hover:text-blue-500">
+                <h3 className="text-base sm:text-2xl font-bold text-white transition-colors duration-300 group-hover:text-blue-500">
                   {e.degree}
                 </h3>
 
@@ -363,12 +373,14 @@ const ActGrowth = () => {
                   <div>
                     <p className={`text-base sm:text-lg text-gray-400 ${e.institution === 'Shree L.R. Tiwari College of Engineering' ? 'sm:whitespace-nowrap' : ''}`}>{e.institution}</p>
 
-                    <div className="flex gap-2 sm:gap-3 items-center mt-2">
+                    <div className="flex flex-wrap gap-x-2 gap-y-1 sm:gap-x-3 items-center mt-2">
                       <span className="text-gray-500 text-sm sm:text-base">{e.sub}</span>
 
-                      <span className="text-blue-400 text-sm sm:text-base font-mono tracking-wide">
-                        {e.tag}
-                      </span>
+                      {e.tag && (
+                        <span className="text-blue-400 text-sm sm:text-base font-mono tracking-wide">
+                          {e.tag}
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -391,16 +403,31 @@ const ActGrowth = () => {
 const ActEvolution = () => {
 
   const skills = [
-    { name: 'Python', icon: <SiPython className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-gray-400 transition-colors duration-300 group-hover:text-blue-500" /> },
-    { name: 'JavaScript', icon: <SiJavascript className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-gray-400 transition-colors duration-300 group-hover:text-blue-500" /> },
-    { name: 'Git', icon: <SiGit className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-gray-400 transition-colors duration-300 group-hover:text-blue-500" /> },
-    { name: 'GitHub', icon: <SiGithub className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-gray-400 transition-colors duration-300 group-hover:text-blue-500" /> },
-    { name: 'MySQL', icon: <SiMysql className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-gray-400 transition-colors duration-300 group-hover:text-blue-500" /> },
-    { name: 'Computer Vision', icon: <ScanSearch className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-gray-400 transition-colors duration-300 group-hover:text-blue-500" /> },
-    { name: 'Server Basics', icon: <Server className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-gray-400 transition-colors duration-300 group-hover:text-blue-500" /> },
-    { name: 'Networking', icon: <Zap className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-gray-400 transition-colors duration-300 group-hover:text-blue-500" /> },
-    { name: 'NLP', icon: <BrainCircuit className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-gray-400 transition-colors duration-300 group-hover:text-blue-500" /> },
-    { name: 'Problem Solving', icon: <Sparkles className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-gray-400 transition-colors duration-300 group-hover:text-blue-500" /> }
+    ['Python', SiPython],
+    ['JavaScript', SiJavascript],
+    ['Git', SiGit],
+    ['GitHub', SiGithub],
+    ['MySQL', SiMysql],
+    ['Computer Vision', ScanSearch],
+    ['Server Basics', Server],
+    ['Networking', Zap],
+    ['NLP', BrainCircuit],
+    ['Problem Solving', Sparkles],
+    ['PostgreSQL', SiPostgresql],
+    ['ETL Pipelines', Workflow],
+    ['Data Quality', ListChecks],
+    ['Express', SiExpress],
+    ['Docker', SiDocker],
+    ['TypeScript', SiTypescript],
+    ['React', SiReact],
+    ['Tailwind CSS', SiTailwindcss],
+    ['Node.js', SiNodedotjs],
+    ['Supabase', SiSupabase],
+    ['Django', SiDjango],
+    ['NumPy', SiNumpy],
+    ['pandas', SiPandas],
+    ['Vercel', SiVercel],
+    ['Render', SiRender]
   ]
 
   return (
@@ -411,21 +438,21 @@ const ActEvolution = () => {
       </SectionTitle>
 
       <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-4 sm:gap-6">
-        {skills.map((s, i) => (
+        {skills.map(([name, Icon], i) => (
           <motion.div
-            key={i}
+            key={name}
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ delay: i * 0.05, duration: 0.6 }}
+            transition={{ delay: (i % 5) * 0.05, duration: 0.6 }}
             className="group p-5 sm:p-7 md:p-8 border border-white/10 bg-black/8 backdrop-blur-[3px] rounded-2xl text-center"
           >
 
             <div className="flex justify-center mb-4">
-              {s.icon}
+              <Icon aria-hidden="true" className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-gray-400 transition-colors duration-300 group-hover:text-blue-500" />
             </div>
 
             <span className="text-white uppercase text-[11px] sm:text-sm tracking-[0.14em] sm:tracking-widest transition-colors duration-300 group-hover:text-blue-500">
-              {s.name}
+              {name}
             </span>
 
           </motion.div>
@@ -441,18 +468,26 @@ const ActExperience = () => {
 
   const exp = [
     {
+      company: '@MFAPI',
+      role: 'Data Engineering Intern',
+      date: 'NOV 2026 – PRESENT',
+      desc: 'Build and maintain Python ETL workflows for global mutual-fund data. Use official sources to check coverage and data quality for fund profiles, NAV history, and holdings.',
+      logo: mfapisLogo
+    },
+    {
       company: '@Aptech Ltd.',
       role: 'Junior Server Administrator - Trainee',
       date: 'JAN 2026 – FEB 2026',
       desc: 'Configured and maintained enterprise server environments while supporting network setup, system troubleshooting, and SQL database management. Gained hands‑on experience in server monitoring, performance optimization, and maintaining stable infrastructure for internal applications.',
-      icon: <Server className="text-gray-400 transition-colors duration-300 group-hover:text-blue-500" />
+      logo: aptechLogo,
+      wideLogo: true
     },
     {
       company: '@Filament AI',
       role: 'Model Trainer - Intern',
       date: 'AUG 2023 – JAN 2024',
       desc: 'Trained and optimized computer vision models using YOLOv5 for object detection tasks. Worked with large annotated datasets, performed data preprocessing, and evaluated model performance to improve detection accuracy for real‑world scenarios.',
-      icon: <Cpu className="text-gray-400 transition-colors duration-300 group-hover:text-blue-500" />
+      logo: filamentLogo
     }
   ]
 
@@ -475,8 +510,12 @@ const ActExperience = () => {
 
             <div className="flex gap-4 sm:gap-6">
 
-              <div className="w-12 h-12 min-w-12 min-h-12 sm:w-14 sm:h-14 sm:min-w-14 sm:min-h-14 md:w-16 md:h-16 md:min-w-16 md:min-h-16 shrink-0 border border-white/10 rounded-xl flex items-center justify-center [&_svg]:w-6 [&_svg]:h-6 sm:[&_svg]:w-7 sm:[&_svg]:h-7 md:[&_svg]:w-9 md:[&_svg]:h-9">
-                {e.icon}
+              <div className={`${e.wideLogo ? "w-20 min-w-20 sm:w-24 sm:min-w-24 md:w-28 md:min-w-28" : "w-12 min-w-12 sm:w-14 sm:min-w-14 md:w-16 md:min-w-16"} h-12 min-h-12 sm:h-14 sm:min-h-14 md:h-16 md:min-h-16 shrink-0 border border-white/10 rounded-xl flex items-center justify-center`}>
+                <span
+                  aria-hidden="true"
+                  className={`${e.wideLogo ? "h-7 w-[4.5rem] sm:w-[5.5rem] md:h-8 md:w-24" : "size-6 sm:size-7 md:size-9"} bg-current text-gray-400 transition-colors duration-300 group-hover:text-blue-500`}
+                  style={{ mask: `url("${e.logo}") center / contain no-repeat` }}
+                />
               </div>
 
               <div>
@@ -507,9 +546,161 @@ const ActExperience = () => {
 }
 
 // ---------------- PROJECTS ----------------
+// Monochrome adaptations of the project repositories' brand marks.
+const LinkVaultMark = (props) => (
+  <svg viewBox="3 3 34 34" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <path d="M20 5.5 33 12.5v15L20 34.5 7 27.5v-15L20 5.5Z" strokeWidth="2.2" />
+    <path d="M14 15 20 27 26 15" strokeWidth="2.8" />
+  </svg>
+)
+
+const StockSightMark = (props) => (
+  <svg viewBox="3 3 58 58" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <rect x="7" y="7" width="50" height="50" rx="13" strokeWidth="3" />
+    <path d="M14 22h36M14 32h36M14 42h36" strokeWidth="1" opacity=".35" />
+    <path d="M16 44l9-11 7 5 11-15" strokeWidth="5" />
+    <circle cx="45" cy="23" r="3.4" fill="currentColor" stroke="none" />
+    <path d="M16 50h32" strokeWidth="3" opacity=".65" />
+  </svg>
+)
+
+const ProjectCard = ({ project: p, index }) => {
+  const [hovered, setHovered] = useState(false)
+  const [pinned, setPinned] = useState(false)
+  const [linksFocused, setLinksFocused] = useState(false)
+  const trigger = useRef(null)
+  const revealed = hovered || pinned || linksFocused
+  const linksId = `project-links-${index}`
+  const Logo = p.logo
+  const logoColor = 'text-gray-400 transition-colors duration-300 group-hover:text-blue-500 group-data-[revealed=true]:text-blue-500'
+  const faceClass = 'rounded-3xl border p-6 sm:p-8 md:p-10'
+
+  function close(event) {
+    if (event.key !== 'Escape' || !revealed) return
+    setPinned(false)
+    setHovered(false)
+    setLinksFocused(false)
+    trigger.current?.focus()
+  }
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ delay: Math.min(index * 0.12, 0.36), duration: 0.6 }}
+      className="group project-card"
+      data-revealed={revealed}
+      onPointerEnter={(event) => {
+        if (event.pointerType === 'mouse') setHovered(true)
+      }}
+      onPointerLeave={() => setHovered(false)}
+      onKeyDown={close}
+    >
+      <div className={`project-face project-front border-white/10 bg-black/8 backdrop-blur-[3px] ${faceClass}`}>
+        <div className="flex items-center gap-3 sm:gap-4 mb-5 sm:mb-6">
+          <div className="size-12 sm:size-14 md:size-16 shrink-0 border border-white/10 rounded-xl flex items-center justify-center [&_svg]:size-6 sm:[&_svg]:size-7 md:[&_svg]:size-9">
+            {Logo ? <Logo className={logoColor} aria-hidden="true" data-project-logo="true" /> : p.icon}
+          </div>
+          <h3 className="text-xl sm:text-2xl font-bold text-white">{p.title}</h3>
+        </div>
+        <div className="flex flex-wrap gap-2 mb-6">
+          {p.tags.map(tag => (
+            <span key={tag} className="px-2.5 sm:px-3 py-1 text-[10px] sm:text-xs border border-white/10 rounded-full text-gray-400">{tag}</span>
+          ))}
+        </div>
+        <div className="flex gap-4">
+          <div className="w-px shrink-0 bg-blue-500" />
+          <p className="text-sm sm:text-base text-gray-400">{p.desc}</p>
+        </div>
+        <div aria-hidden="true" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-blue-400">
+          <Link2 className="size-4" /> Project links
+        </div>
+      </div>
+
+      <button
+        ref={trigger}
+        type="button"
+        className="project-trigger"
+        aria-label={`${p.title} project links`}
+        aria-expanded={revealed}
+        aria-controls={linksId}
+        onClick={() => {
+          if (pinned) setHovered(false)
+          setPinned(!pinned)
+        }}
+      />
+
+      <div
+        id={linksId}
+        className={`project-face project-back ${faceClass}`}
+        inert={!revealed}
+        aria-hidden={!revealed}
+        onFocus={() => setLinksFocused(true)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setLinksFocused(false)
+        }}
+      >
+        <div className="text-center">
+          {Logo && (
+            <div className="mb-3 mx-auto flex size-12 sm:size-14 md:size-16 items-center justify-center rounded-xl border border-white/10">
+              <Logo className={`${logoColor} size-6 sm:size-7 md:size-9`} aria-hidden="true" />
+            </div>
+          )}
+          <p className="mb-4 text-xl sm:text-2xl font-bold text-white">{p.title}</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            {[
+              { label: 'Live', href: p.live, Icon: ExternalLink },
+              { label: 'GitHub', href: p.github, Icon: Github }
+            ].map(({ label, href, Icon }) => href ? (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${p.title} on ${label === 'Live' ? 'its live site' : 'GitHub'} (opens in a new tab)`}
+                className="project-link"
+              >
+                <Icon aria-hidden="true" className="size-4" /> {label}
+              </a>
+            ) : (
+              <span key={label} className="project-link project-link-unavailable">
+                <Icon aria-hidden="true" className="size-4" /> {label} unavailable
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </motion.article>
+  )
+}
+
 const ActCreations = () => {
 
   const projects = [
+    {
+      title: 'FundFlow',
+      tags: ['PYTHON', 'POSTGRESQL', 'ETL'],
+      desc: 'A Python ETL pipeline that collects, validates, and loads global mutual-fund data into PostgreSQL.',
+      live: 'https://fundflow-m7s1.onrender.com/',
+      github: 'https://github.com/Ansari-Maaz/Mutual-Funds-ETL-Pipeline',
+      logo: BarChart3
+    },
+    {
+      title: 'LinkVault',
+      tags: ['REACT', 'TYPESCRIPT', 'SUPABASE'],
+      desc: 'A personal bookmarking app for saving and organizing links, notes, and things you want to come back to.',
+      live: 'https://linkvaultstudio.vercel.app/',
+      github: 'https://github.com/Ansari-Maaz/Linkvault',
+      logo: LinkVaultMark
+    },
+    {
+      title: 'StockSight',
+      tags: ['PYTHON', 'DJANGO', 'NUMPY'],
+      desc: 'A stock research dashboard with market news, interactive charts, and price forecasts. It caches market data locally and compares forecasts against a simple baseline.',
+      live: 'https://stocksight-oqhk.onrender.com/dashboard/',
+      github: 'https://github.com/Ansari-Maaz/StockSight',
+      logo: StockSightMark
+    },
     {
       title: 'CV Object Detection',
       tags: ['PYTHON', 'YOLOV5', 'ROBOFLOW'],
@@ -538,41 +729,8 @@ const ActCreations = () => {
       </SectionTitle>
 
       <div className="max-w-4xl mx-auto flex flex-col gap-10">
-        {projects.map((p, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.2, duration: 1 }}
-            className="group p-6 sm:p-8 md:p-10 border border-white/10 bg-black/8 backdrop-blur-[3px] rounded-3xl"
-          >
-
-            <div className="flex items-center gap-3 sm:gap-4 mb-5 sm:mb-6">
-
-              <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 border border-white/10 rounded-xl flex items-center justify-center [&_svg]:w-6 [&_svg]:h-6 sm:[&_svg]:w-7 sm:[&_svg]:h-7 md:[&_svg]:w-9 md:[&_svg]:h-9">
-                {p.icon}
-              </div>
-
-              <h3 className="text-xl sm:text-2xl font-bold text-white transition-colors duration-300 group-hover:text-blue-500">
-                {p.title}
-              </h3>
-
-            </div>
-
-            <div className="flex flex-wrap gap-2 mb-6">
-              {p.tags.map(tag => (
-                <span key={tag} className="px-2.5 sm:px-3 py-1 text-[10px] sm:text-xs border border-white/10 rounded-full text-gray-400 transition-colors duration-300 group-hover:text-blue-400 group-hover:border-blue-500">
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            <div className="flex gap-4">
-              <div className="w-px bg-blue-500" />
-              <p className="text-sm sm:text-base text-gray-400">{p.desc}</p>
-            </div>
-
-          </motion.div>
+        {projects.map((project, i) => (
+          <ProjectCard key={project.title} project={project} index={i} />
         ))}
       </div>
 
@@ -618,7 +776,7 @@ export default function App() {
         </motion.p>
 
         <a
-          href="mailto:ansarimaaz1710@gmail.com"
+          href="mailto:maazansari1710@gmail.com"
           className="inline-flex items-center justify-center px-7 sm:px-10 py-3.5 sm:py-5 text-sm sm:text-base bg-white text-black rounded-full font-bold transition-transform duration-300 transform-gpu hover:scale-105 hover:text-black hover:blur-none"
         >
           Initiate Contact
