@@ -23,7 +23,7 @@ import {
   BarChart3
 } from 'lucide-react'
 
-import { SiPython, SiJavascript, SiMysql, SiGit, SiGithub, SiX, SiTypescript, SiReact, SiTailwindcss, SiSupabase, SiPostgresql, SiExpress, SiNodedotjs, SiDjango, SiNumpy, SiPandas, SiDocker, SiVercel, SiRender, SiGithubactions, SiVite, SiChartdotjs } from 'react-icons/si'
+import { SiPython, SiJavascript, SiMysql, SiGit, SiGithub, SiX, SiTypescript, SiReact, SiTailwindcss, SiSupabase, SiPostgresql, SiExpress, SiNodedotjs, SiDjango, SiNumpy, SiPandas, SiDocker, SiVercel, SiRender, SiGithubactions, SiVite, SiChartdotjs, SiUltralytics, SiRoboflow, SiKaggle, SiGooglecolab, SiHtml5, SiCss3, SiPhp } from 'react-icons/si'
 
 // Employer brand marks from the official sites linked by their LinkedIn pages.
 import mfapisLogo from './assets/employers/mfapis.svg'
@@ -725,19 +725,19 @@ const ActCreations = () => {
     },
     {
       title: 'CV Object Detection',
-      tags: ['PYTHON', 'YOLOV5', 'ROBOFLOW'],
+      technologies: [['Python', SiPython], ['YOLOv5', SiUltralytics], ['Roboflow', SiRoboflow], ['Kaggle', SiKaggle], ['Google Colab', SiGooglecolab]],
       desc: 'Collected raw datasets from Kaggle and manually annotated images using Roboflow to create custom training labels. The model was trained using YOLOv5 on Google Colab GPU, enabling detection of multiple real‑world objects including cat, dog, face, person, fire, and smoke. The project focused on building a complete computer vision pipeline from dataset preparation to model training and evaluation.',
       icon: <ScanSearch className="text-gray-400 transition-colors duration-300 group-hover:text-blue-500" />
     },
     {
       title: 'Chat with PDF',
-      tags: ['PYTHON', 'NLP', 'PYPDF2'],
+      technologies: [['Python', SiPython], ['NLP', BrainCircuit], ['PyPDF2', FileText]],
       desc: 'Built an NLP powered document interaction tool that allows users to ask natural language questions about PDF files. Implemented text extraction, intelligent document chunking, and semantic search techniques to quickly retrieve relevant information from large documents and improve information accessibility.',
       icon: <FileText className="text-gray-400 transition-colors duration-300 group-hover:text-blue-500" />
     },
     {
       title: 'Web Tech Learner',
-      tags: ['HTML', 'CSS', 'JS', 'PHP'],
+      technologies: [['HTML', SiHtml5], ['CSS', SiCss3], ['JavaScript', SiJavascript], ['PHP', SiPhp]],
       desc: 'Developed a collection of reusable UI components to help users quickly build custom web interfaces. Created multiple design elements such as button‑1, button‑2, loader‑1, loader‑2 and other styled components, each with dedicated class names so developers can easily mix, customize, and implement them across different layouts.',
       icon: <Terminal className="text-gray-400 transition-colors duration-300 group-hover:text-blue-500" />
     }
