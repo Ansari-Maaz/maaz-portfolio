@@ -9,7 +9,6 @@ import {
   Terminal,
   FileText,
   ExternalLink,
-  Link2,
   BrainCircuit,
   GraduationCap,
   University,
@@ -565,11 +564,11 @@ const StockSightMark = (props) => (
   </svg>
 )
 
-const ProjectTechnologyLogos = ({ technologies, compact = false }) => (
-  <ul aria-label="Technology stack" className={`flex flex-wrap items-center gap-2.5 ${compact ? 'justify-center mb-6' : 'mb-6'}`}>
+const ProjectTechnologyLogos = ({ technologies }) => (
+  <ul aria-label="Technology stack" className="mb-6 flex flex-wrap items-center gap-2.5">
     {technologies.map(([name, Icon]) => (
-      <li key={name} title={name} aria-label={name} className={`flex items-center justify-center rounded-lg border border-white/10 bg-white/[0.025] text-gray-400 transition-colors duration-300 group-data-[revealed=true]:text-blue-400 ${compact ? 'size-9' : 'size-10 sm:size-11'}`}>
-        <Icon aria-hidden="true" className={compact ? 'size-5' : 'size-5 sm:size-6'} />
+      <li key={name} title={name} aria-label={name} className="flex size-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.025] text-gray-400 transition-colors duration-300 group-hover:text-blue-400 sm:size-11">
+        <Icon aria-hidden="true" className="size-5 sm:size-6" />
         <span className="sr-only">{name}</span>
       </li>
     ))}
@@ -577,116 +576,61 @@ const ProjectTechnologyLogos = ({ technologies, compact = false }) => (
 )
 
 const ProjectCard = ({ project: p, index }) => {
-  const [hovered, setHovered] = useState(false)
-  const [pinned, setPinned] = useState(false)
-  const [linksFocused, setLinksFocused] = useState(false)
-  const trigger = useRef(null)
-  const revealed = hovered || pinned || linksFocused
-  const linksId = `project-links-${index}`
   const Logo = p.logo
-  const logoColor = 'text-gray-400 transition-colors duration-300 group-hover:text-blue-500 group-data-[revealed=true]:text-blue-500'
-  const faceClass = 'rounded-3xl border p-6 sm:p-8 md:p-10'
-
-  function close(event) {
-    if (event.key !== 'Escape' || !revealed) return
-    setPinned(false)
-    setHovered(false)
-    setLinksFocused(false)
-    trigger.current?.focus()
-  }
+  const logoColor = 'text-gray-400 transition-colors duration-300 group-hover:text-blue-500'
+  const iconClass = 'flex size-10 sm:size-11 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.025]'
 
   return (
     <motion.article
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ delay: Math.min(index * 0.12, 0.36), duration: 0.6 }}
-      className="group project-card"
-      data-revealed={revealed}
-      onPointerEnter={(event) => {
-        if (event.pointerType === 'mouse') setHovered(true)
-      }}
-      onPointerLeave={() => setHovered(false)}
-      onKeyDown={close}
+      className="group rounded-3xl border border-white/10 bg-black/8 p-6 backdrop-blur-[3px] sm:p-8 md:p-10"
+      data-project-card={p.title}
     >
-      <div className={`project-face project-front border-white/10 bg-black/8 backdrop-blur-[3px] ${faceClass}`}>
-        <div className="flex items-center gap-3 sm:gap-4 mb-5 sm:mb-6">
+      <div className="flex items-start justify-between gap-3 mb-5 sm:mb-6">
+        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
           <div className="size-12 sm:size-14 md:size-16 shrink-0 border border-white/10 rounded-xl flex items-center justify-center [&_svg]:size-6 sm:[&_svg]:size-7 md:[&_svg]:size-9">
             {Logo ? <Logo className={logoColor} aria-hidden="true" data-project-logo="true" /> : p.icon}
           </div>
-          <h3 className="text-xl sm:text-2xl font-bold text-white">{p.title}</h3>
+          <h3 className="text-xl sm:text-2xl font-bold text-white break-words">{p.title}</h3>
         </div>
-        {p.technologies ? <ProjectTechnologyLogos technologies={p.technologies} /> : (
-          <div className="flex flex-wrap gap-2 mb-6">
-            {p.tags.map(tag => (
-              <span key={tag} className="px-2.5 sm:px-3 py-1 text-[10px] sm:text-xs border border-white/10 rounded-full text-gray-400">{tag}</span>
-            ))}
-          </div>
-        )}
-        <div className="flex gap-4">
-          <div className="w-px shrink-0 bg-blue-500" />
-          <div className="space-y-3 text-sm sm:text-base leading-relaxed text-gray-400">
-            <p>{p.desc}</p>
-            {p.detail && <p>{p.detail}</p>}
-            {p.highlight && <p className="text-blue-300/90 text-sm font-medium">{p.highlight}</p>}
-          </div>
-        </div>
-        <div aria-hidden="true" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-blue-400">
-          <Link2 className="size-4" /> Project links
+        <div role="group" aria-label={p.title + ' links'} className="flex shrink-0 items-center gap-2">
+          {[
+            { label: 'GitHub', href: p.github, Icon: Github },
+            { label: 'Live site', href: p.live, Icon: ExternalLink }
+          ].map(({ label, href, Icon }) => href ? (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={label}
+              aria-label={p.title + ' — ' + label + ' (opens in a new tab)'}
+              className={iconClass + ' text-gray-400 transition-colors duration-200 hover:border-blue-500/60 hover:bg-blue-500/10 hover:text-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400'}
+            >
+              <Icon aria-hidden="true" className="size-5" />
+            </a>
+          ) : (
+            <span key={label} role="img" aria-label={label + ' unavailable'} title={label + ' not publicly available'} className={iconClass + ' text-gray-600 opacity-50 cursor-default'}>
+              <Icon aria-hidden="true" className="size-5" />
+            </span>
+          ))}
         </div>
       </div>
-
-      <button
-        ref={trigger}
-        type="button"
-        className="project-trigger"
-        aria-label={`${p.title} project links`}
-        aria-expanded={revealed}
-        aria-controls={linksId}
-        onClick={() => {
-          if (pinned) setHovered(false)
-          setPinned(!pinned)
-        }}
-      />
-
-      <div
-        id={linksId}
-        className={`project-face project-back ${faceClass}`}
-        inert={!revealed}
-        aria-hidden={!revealed}
-        onFocus={() => setLinksFocused(true)}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setLinksFocused(false)
-        }}
-      >
-        <div className="text-center">
-          {Logo && (
-            <div className="mb-3 mx-auto flex size-12 sm:size-14 md:size-16 items-center justify-center rounded-xl border border-white/10">
-              <Logo className={`${logoColor} size-6 sm:size-7 md:size-9`} aria-hidden="true" />
-            </div>
-          )}
-          <p className="mb-4 text-xl sm:text-2xl font-bold text-white">{p.title}</p>
-          {p.technologies && <ProjectTechnologyLogos technologies={p.technologies} compact />}
-          <div className="flex flex-wrap justify-center gap-3">
-            {[
-              { label: 'Live', href: p.live, Icon: ExternalLink },
-              { label: 'GitHub', href: p.github, Icon: Github }
-            ].map(({ label, href, Icon }) => href ? (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${p.title} on ${label === 'Live' ? 'its live site' : 'GitHub'} (opens in a new tab)`}
-                className="project-link"
-              >
-                <Icon aria-hidden="true" className="size-4" /> {label}
-              </a>
-            ) : (
-              <span key={label} className="project-link project-link-unavailable">
-                <Icon aria-hidden="true" className="size-4" /> {label} unavailable
-              </span>
-            ))}
-          </div>
+      {p.technologies ? <ProjectTechnologyLogos technologies={p.technologies} /> : (
+        <div className="flex flex-wrap gap-2 mb-6">
+          {p.tags.map(tag => (
+            <span key={tag} className="px-2.5 sm:px-3 py-1 text-[10px] sm:text-xs border border-white/10 rounded-full text-gray-400">{tag}</span>
+          ))}
+        </div>
+      )}
+      <div className="flex gap-4">
+        <div className="w-px shrink-0 bg-blue-500" />
+        <div className="space-y-3 text-sm sm:text-base leading-relaxed text-gray-400">
+          <p>{p.desc}</p>
+          {p.detail && <p>{p.detail}</p>}
+          {p.highlight && <p className="text-blue-300/90 text-sm font-medium">{p.highlight}</p>}
         </div>
       </div>
     </motion.article>
