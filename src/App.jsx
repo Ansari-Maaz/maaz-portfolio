@@ -264,7 +264,7 @@ const ActOrigin = () => {
           transition={{ delay: 3, duration: 2 }}
           className="mt-4 sm:mt-6 text-[10px] sm:text-sm md:text-lg tracking-[0.2em] sm:tracking-[0.35em] md:tracking-[0.5em] text-blue-400 uppercase"
         >
-          Data Engineering Intern at MFAPI
+          Data Engineering Intern at MfAPIs
         </motion.p>
 
         <motion.div
@@ -468,7 +468,7 @@ const ActExperience = () => {
 
   const exp = [
     {
-      company: '@MFAPI',
+      company: '@MfAPIs',
       role: 'Data Engineering Intern',
       date: 'NOV 2026 – PRESENT',
       desc: 'Build and maintain Python ETL workflows for global mutual-fund data. Use official sources to check coverage and data quality for fund profiles, NAV history, and holdings.',
