@@ -23,7 +23,7 @@ import {
   BarChart3
 } from 'lucide-react'
 
-import { SiPython, SiJavascript, SiMysql, SiGit, SiGithub, SiX, SiTypescript, SiReact, SiTailwindcss, SiSupabase, SiPostgresql, SiExpress, SiNodedotjs, SiDjango, SiNumpy, SiPandas, SiDocker, SiVercel, SiRender } from 'react-icons/si'
+import { SiPython, SiJavascript, SiMysql, SiGit, SiGithub, SiX, SiTypescript, SiReact, SiTailwindcss, SiSupabase, SiPostgresql, SiExpress, SiNodedotjs, SiDjango, SiNumpy, SiPandas, SiDocker, SiVercel, SiRender, SiGithubactions, SiVite, SiChartdotjs } from 'react-icons/si'
 
 // Employer brand marks from the official sites linked by their LinkedIn pages.
 import mfapisLogo from './assets/employers/mfapis.svg'
@@ -564,6 +564,17 @@ const StockSightMark = (props) => (
   </svg>
 )
 
+const ProjectTechnologyLogos = ({ technologies, compact = false }) => (
+  <ul aria-label="Technology stack" className={`flex flex-wrap items-center gap-2.5 ${compact ? 'justify-center mb-6' : 'mb-6'}`}>
+    {technologies.map(([name, Icon]) => (
+      <li key={name} title={name} aria-label={name} className={`flex items-center justify-center rounded-lg border border-white/10 bg-white/[0.025] text-gray-400 transition-colors duration-300 group-data-[revealed=true]:text-blue-400 ${compact ? 'size-9' : 'size-10 sm:size-11'}`}>
+        <Icon aria-hidden="true" className={compact ? 'size-5' : 'size-5 sm:size-6'} />
+        <span className="sr-only">{name}</span>
+      </li>
+    ))}
+  </ul>
+)
+
 const ProjectCard = ({ project: p, index }) => {
   const [hovered, setHovered] = useState(false)
   const [pinned, setPinned] = useState(false)
@@ -603,14 +614,20 @@ const ProjectCard = ({ project: p, index }) => {
           </div>
           <h3 className="text-xl sm:text-2xl font-bold text-white">{p.title}</h3>
         </div>
-        <div className="flex flex-wrap gap-2 mb-6">
-          {p.tags.map(tag => (
-            <span key={tag} className="px-2.5 sm:px-3 py-1 text-[10px] sm:text-xs border border-white/10 rounded-full text-gray-400">{tag}</span>
-          ))}
-        </div>
+        {p.technologies ? <ProjectTechnologyLogos technologies={p.technologies} /> : (
+          <div className="flex flex-wrap gap-2 mb-6">
+            {p.tags.map(tag => (
+              <span key={tag} className="px-2.5 sm:px-3 py-1 text-[10px] sm:text-xs border border-white/10 rounded-full text-gray-400">{tag}</span>
+            ))}
+          </div>
+        )}
         <div className="flex gap-4">
           <div className="w-px shrink-0 bg-blue-500" />
-          <p className="text-sm sm:text-base text-gray-400">{p.desc}</p>
+          <div className="space-y-3 text-sm sm:text-base leading-relaxed text-gray-400">
+            <p>{p.desc}</p>
+            {p.detail && <p>{p.detail}</p>}
+            {p.highlight && <p className="text-blue-300/90 text-sm font-medium">{p.highlight}</p>}
+          </div>
         </div>
         <div aria-hidden="true" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-blue-400">
           <Link2 className="size-4" /> Project links
@@ -647,6 +664,7 @@ const ProjectCard = ({ project: p, index }) => {
             </div>
           )}
           <p className="mb-4 text-xl sm:text-2xl font-bold text-white">{p.title}</p>
+          {p.technologies && <ProjectTechnologyLogos technologies={p.technologies} compact />}
           <div className="flex flex-wrap justify-center gap-3">
             {[
               { label: 'Live', href: p.live, Icon: ExternalLink },
@@ -679,24 +697,28 @@ const ActCreations = () => {
   const projects = [
     {
       title: 'FundFlow',
-      tags: ['PYTHON', 'POSTGRESQL', 'ETL'],
-      desc: 'A Python ETL pipeline that collects, validates, and loads global mutual-fund data into PostgreSQL.',
+      technologies: [['Python', SiPython], ['PostgreSQL', SiPostgresql], ['Node.js', SiNodedotjs], ['Express', SiExpress], ['React', SiReact], ['Docker', SiDocker], ['GitHub Actions', SiGithubactions], ['Render', SiRender]],
+      desc: 'An end-to-end global mutual-fund data platform that collects reference data, NAV observations and portfolio holdings from regulator and provider sources. Python ETL connectors validate and normalize records, preserve source provenance and use idempotent PostgreSQL upserts for repeatable ingestion.',
+      detail: 'An Express REST API and React dashboard provide country coverage, fund search, NAV history, holdings and ETL monitoring. Scheduled GitHub Actions run bounded data refreshes, while run logs and validation reports expose data-quality gaps.',
+      highlight: 'Hosted dataset verified in Dec 2026: 187K+ source fund records, 333K+ NAV observations and 5.4M+ holdings across 20 markets.',
       live: 'https://fundflow-m7s1.onrender.com/',
       github: 'https://github.com/Ansari-Maaz/Mutual-Funds-ETL-Pipeline',
       logo: BarChart3
     },
     {
       title: 'LinkVault',
-      tags: ['REACT', 'TYPESCRIPT', 'SUPABASE'],
-      desc: 'A personal bookmarking app for saving and organizing links, notes, and things you want to come back to.',
+      technologies: [['React', SiReact], ['TypeScript', SiTypescript], ['Supabase', SiSupabase], ['PostgreSQL', SiPostgresql], ['Tailwind CSS', SiTailwindcss], ['Vite', SiVite], ['Vercel', SiVercel]],
+      desc: 'A full-stack personal knowledge vault for saving links, articles, videos, documents and notes in a searchable library. Nested folders, tags, favorites, a customizable dashboard and command-palette search help users organize material and find it again quickly.',
+      detail: 'Supports URL metadata extraction, browser bookmark imports, library exports, revocable read-only sharing and a Chromium quick-save extension. Supabase provides authentication, Postgres, file storage and row-level access policies for private-by-default libraries.',
       live: 'https://linkvaultstudio.vercel.app/',
       github: 'https://github.com/Ansari-Maaz/Linkvault',
       logo: LinkVaultMark
     },
     {
       title: 'StockSight',
-      tags: ['PYTHON', 'DJANGO', 'NUMPY'],
-      desc: 'A stock research dashboard with market news, interactive charts, and price forecasts. It caches market data locally and compares forecasts against a simple baseline.',
+      technologies: [['Python', SiPython], ['Django', SiDjango], ['NumPy', SiNumpy], ['pandas', SiPandas], ['Chart.js', SiChartdotjs], ['Docker', SiDocker], ['Render', SiRender]],
+      desc: 'A local-first stock market research dashboard with interactive price and volume charts, stock comparisons, a screener, company-specific news and a browser-local watchlist. Historical market data is cached by ticker and incrementally refreshed, retaining available records if a provider is unavailable.',
+      detail: 'The hosted lightweight forecasting model uses NumPy ridge regression over historical closing-price windows and evaluates predictions against a naive baseline on chronological holdout data. Reports include MAE, RMSE, MAPE and directional accuracy so forecast quality is transparent.',
       live: 'https://stocksight-oqhk.onrender.com/dashboard/',
       github: 'https://github.com/Ansari-Maaz/StockSight',
       logo: StockSightMark
