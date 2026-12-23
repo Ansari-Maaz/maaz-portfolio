@@ -478,9 +478,8 @@ const ActExperience = () => {
       company: '@Aptech Ltd.',
       role: 'Junior Server Administrator - Trainee',
       date: 'JAN 2026 – FEB 2026',
-      desc: 'Configured and maintained enterprise server environments while supporting network setup, system troubleshooting, and SQL database management. Gained hands‑on experience in server monitoring, performance optimization, and maintaining stable infrastructure for internal applications.',
-      logo: aptechLogo,
-      wideLogo: true
+      desc: 'Configured and maintained server environments, supported network setup and SQL databases, and troubleshot infrastructure issues. Practiced server monitoring, performance optimization, and routine maintenance.',
+      logo: aptechLogo
     },
     {
       company: '@Filament AI',
@@ -498,7 +497,7 @@ const ActExperience = () => {
         Experience
       </SectionTitle>
 
-      <div className="space-y-16">
+      <div className="grid auto-rows-fr gap-16">
         {exp.map((e, i) => (
           <motion.div
             key={i}
@@ -510,10 +509,10 @@ const ActExperience = () => {
 
             <div className="flex gap-4 sm:gap-6">
 
-              <div className={`${e.wideLogo ? "w-20 min-w-20 sm:w-24 sm:min-w-24 md:w-28 md:min-w-28" : "w-12 min-w-12 sm:w-14 sm:min-w-14 md:w-16 md:min-w-16"} h-12 min-h-12 sm:h-14 sm:min-h-14 md:h-16 md:min-h-16 shrink-0 border border-white/10 rounded-xl flex items-center justify-center`}>
+              <div className="size-12 sm:size-14 md:size-16 shrink-0 border border-white/10 rounded-xl flex items-center justify-center">
                 <span
                   aria-hidden="true"
-                  className={`${e.wideLogo ? "h-7 w-[4.5rem] sm:w-[5.5rem] md:h-8 md:w-24" : "size-6 sm:size-7 md:size-9"} bg-current text-gray-400 transition-colors duration-300 group-hover:text-blue-500`}
+                  className={`${e.logo === aptechLogo ? "w-10 sm:w-12 md:w-14 h-6 sm:h-7 md:h-9" : "size-6 sm:size-7 md:size-9"} bg-current text-gray-400 transition-colors duration-300 group-hover:text-blue-500`}
                   style={{ mask: `url("${e.logo}") center / contain no-repeat` }}
                 />
               </div>
