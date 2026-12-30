@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Maaz Ansari</title>
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="#050a14" stroke="#3b82f6" stroke-width="3"/>
+  <path d="M8 15L15 8M49 56L56 49" fill="none" stroke="#3b82f6" stroke-width="1.4" stroke-linecap="round" opacity=".65"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.8">
+    <path d="M10.5 43V21L20 34.5 29.5 21V43" stroke="#f1f5f9"/>
+    <path d="M36 43L45 21 54 43M39.3 35H50.7" stroke="#60a5fa"/>
+  </g>
+  <circle cx="45" cy="21" r="2.65" fill="#bfdbfe"/>
+</svg>
